@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Tracker | Real-Time Global Data</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="virus-loader">
+            <div class="virus-body"></div>
+            <div class="spike s1"></div>
+            <div class="spike s2"></div>
+            <div class="spike s3"></div>
+            <div class="spike s4"></div>
+            <div class="spike s5"></div>
+            <div class="spike s6"></div>
+            <div class="spike s7"></div>
+            <div class="spike s8"></div>
+        </div>
+        <p class="loading-text">Loading Global Data...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-virus"></i>
+                <span>COVID<span class="highlight">TRACKER</span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#stats">Statistics</a></li>
+                <li><a href="#countries">Countries</a></li>
+                <li><a href="#charts">Charts</a></li>
+                <li><a href="#prevention">Prevention</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="floating-virus v1"></div>
+            <div class="floating-virus v2"></div>
+            <div class="floating-virus v3"></div>
+            <div class="floating-virus v4"></div>
+            <div class="floating-virus v5"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-globe-americas"></i>
+                <span>Real-Time Global Tracking</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="line">Stay Informed,</span>
+                <span class="line">Stay <span class="highlight">Safe</span></span>
+            </h1>
+            <p class="hero-subtitle">
+                Track COVID-19 statistics worldwide with live data from trusted sources. 
+                Monitor cases, deaths, recoveries, and vaccination progress in real-time.
+            </p>
+            <div class="hero-buttons">
+                <a href="#stats" class="btn btn-primary">
+                    <i class="fas fa-chart-line"></i> View Statistics
+                </a>
+                <a href="#countries" class="btn btn-secondary">
+                    <i class="fas fa-search"></i> Search Country
+                </a>
+            </div>
+            <div class="last-updated">
+                <i class="fas fa-sync-alt"></i>
+                <span>Last Updated: <span id="lastUpdated">Loading...</span></span>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="images/4_Covid_19_coronavirus_pandemic_red.png" alt="COVID-19 Banner">
+        </div>
+    </section>
+
+    <!-- Global Stats Cards -->
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Live Data</span>
+                <h2 class="section-title">Global <span class="highlight">Statistics</span></h2>
+                <p class="section-desc">Real-time COVID-19 data from around the world</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card cases" data-aos="fade-up" data-delay="0">
+                    <div class="stat-icon">
+                        <i class="fas fa-head-side-mask"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Total Cases</h3>
+                        <p class="stat-value" id="totalCases">0</p>
+                        <span class="stat-change" id="todayCases">
+                            <i class="fas fa-arrow-up"></i> +0 today
+                        </span>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+                <div class="stat-card deaths" data-aos="fade-up" data-delay="100">
+                    <div class="stat-icon">
+                        <i class="fas fa-skull-crossbones"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Total Deaths</h3>
+                        <p class="stat-value" id="totalDeaths">0</p>
+                        <span class="stat-change" id="todayDeaths">
+                            <i class="fas fa-arrow-up"></i> +0 today
+                        </span>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+                <div class="stat-card recovered" data-aos="fade-up" data-delay="200">
+                    <div class="stat-icon">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Recovered</h3>
+                        <p class="stat-value" id="totalRecovered">0</p>
+                        <span class="stat-change" id="todayRecovered">
+                            <i class="fas fa-arrow-up"></i> +0 today
+                        </span>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+                <div class="stat-card active" data-aos="fade-up" data-delay="300">
+                    <div class="stat-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Active Cases</h3>
+                        <p class="stat-value" id="activeCases">0</p>
+                        <span class="stat-change">
+                            <i class="fas fa-chart-pie"></i> <span id="activePercent">0%</span> of total
+                        </span>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+                <div class="stat-card critical" data-aos="fade-up" data-delay="400">
+                    <div class="stat-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Critical</h3>
+                        <p class="stat-value" id="criticalCases">0</p>
+                        <span class="stat-change">
+                            <i class="fas fa-exclamation-triangle"></i> Severe cases
+                        </span>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+                <div class="stat-card tests" data-aos="fade-up" data-delay="500">
+                    <div class="stat-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-label">Tests Conducted</h3>
+                        <p class="stat-value" id="totalTests">0</p>
+                        <span class="stat-change">
+                            <i class="fas fa-flask"></i> Worldwide
+                        </span>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section id="charts" class="charts-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Analytics</span>
+                <h2 class="section-title">Data <span class="highlight">Visualization</span></h2>
+                <p class="section-desc">Interactive charts showing global trends</p>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-area"></i> 30-Day Trend</h3>
+                        <div class="chart-tabs">
+                            <button class="tab-btn active" data-chart="cases">Cases</button>
+                            <button class="tab-btn" data-chart="deaths">Deaths</button>
+                            <button class="tab-btn" data-chart="recovered">Recovered</button>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Distribution</h3>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-globe"></i> Continents</h3>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="continentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countries Table Section -->
+    <section id="countries" class="countries-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Country Data</span>
+                <h2 class="section-title">Country <span class="highlight">Tracker</span></h2>
+                <p class="section-desc">Detailed statistics for every country</p>
+            </div>
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="countrySearch" placeholder="Search country...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="high">High Risk</button>
+                    <button class="filter-btn" data-filter="medium">Medium</button>
+                    <button class="filter-btn" data-filter="low">Low Risk</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="countries-table" id="countriesTable">
+                    <thead>
+                        <tr>
+                            <th>Flag</th>
+                            <th>Country</th>
+                            <th>Cases</th>
+                            <th>Deaths</th>
+                            <th>Recovered</th>
+                            <th>Active</th>
+                            <th>Tests</th>
+                            <th>Population</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination">
+                <!-- Pagination buttons -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Countries Cards -->
+    <section class="top-countries-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">High Impact</span>
+                <h2 class="section-title">Most <span class="highlight">Affected</span></h2>
+                <p class="section-desc">Countries with the highest case numbers</p>
+            </div>
+            <div class="top-countries-grid" id="topCountries">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Prevention Section -->
+    <section id="prevention" class="prevention-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Stay Safe</span>
+                <h2 class="section-title">Prevention <span class="highlight">Measures</span></h2>
+                <p class="section-desc">Protect yourself and others from COVID-19</p>
+            </div>
+            <div class="prevention-grid">
+                <div class="prevention-card">
+                    <div class="prevention-icon">
+                        <i class="fas fa-head-side-mask"></i>
+                    </div>
+                    <h3>Wear a Mask</h3>
+                    <p>Always wear a mask in public places and crowded areas to protect yourself and others.</p>
+                </div>
+                <div class="prevention-card">
+                    <div class="prevention-icon">
+                        <i class="fas fa-hands-wash"></i>
+                    </div>
+                    <h3>Wash Hands</h3>
+                    <p>Wash your hands frequently with soap and water for at least 20 seconds.</p>
+                </div>
+                <div class="prevention-card">
+                    <div class="prevention-icon">
+                        <i class="fas fa-people-arrows"></i>
+                    </div>
+                    <h3>Social Distance</h3>
+                    <p>Maintain at least 6 feet (2 meters) distance from others in public.</p>
+                </div>
+                <div class="prevention-card">
+                    <div class="prevention-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>Get Vaccinated</h3>
+                    <p>Stay up to date with COVID-19 vaccines and boosters as recommended.</p>
+                </div>
+                <div class="prevention-card">
+                    <div class="prevention-icon">
+                        <i class="fas fa-house-user"></i>
+                    </div>
+                    <h3>Stay Home</h3>
+                    <p>Stay home if you feel unwell or have been exposed to someone with COVID-19.</p>
+                </div>
+                <div class="prevention-card">
+                    <div class="prevention-icon">
+                        <i class="fas fa-handshake-slash"></i>
+                    </div>
+                    <h3>Avoid Touching</h3>
+                    <p>Avoid touching your face, eyes, nose, and mouth with unwashed hands.</p>
+                </div>
+            </div>
+            <div class="prevention-banner">
+                <img src="images/5_People_using_face_masks_while_social.png" alt="Social Distancing">
+                <div class="prevention-banner-text">
+                    <h3>Together We Can Beat COVID-19</h3>
+                    <p>Following these simple guidelines helps protect everyone in our community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vaccine Section -->
+    <section class="vaccine-section">
+        <div class="container">
+            <div class="vaccine-content">
+                <div class="vaccine-text">
+                    <span class="section-tag">Protection</span>
+                    <h2>Get <span class="highlight">Vaccinated</span></h2>
+                    <p>Vaccines are the most effective way to prevent severe illness, hospitalization, and death from COVID-19. Stay protected and protect those around you.</p>
+                    <ul class="vaccine-benefits">
+                        <li><i class="fas fa-check-circle"></i> Reduces risk of severe illness</li>
+                        <li><i class="fas fa-check-circle"></i> Helps prevent hospitalization</li>
+                        <li><i class="fas fa-check-circle"></i> Protects vulnerable populations</li>
+                        <li><i class="fas fa-check-circle"></i> Helps stop the spread</li>
+                    </ul>
+                </div>
+                <div class="vaccine-image">
+                    <img src="images/1_Covid_19_Vaccine_Vector_Banner_Covid.png" alt="COVID-19 Vaccine">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/5_Grateful_Thank_You_Sign_Doctors_Nurses.png" alt="Healthcare Heroes">
+                </div>
+                <div class="about-text">
+                    <span class="section-tag">About</span>
+                    <h2>COVID-19 <span class="highlight">Tracker</span></h2>
+                    <p>This website provides real-time tracking of COVID-19 statistics worldwide. Data is sourced from <strong>disease.sh</strong>, a reliable API that aggregates data from Johns Hopkins University, Worldometers, and other trusted sources.</p>
+                    <p>Our mission is to keep people informed with accurate, up-to-date information about the pandemic. Stay safe, stay informed, and follow official health guidelines.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <span class="about-num" id="countryCount">0</span>
+                            <span class="about-label">Countries</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="about-num">Real-Time</span>
+                            <span class="about-label">Updates</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="about-num">100%</span>
+                            <span class="about-label">Free</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-virus"></i>
+                        <span>COVID<span class="highlight">TRACKER</span></span>
+                    </div>
+                    <p>Real-time COVID-19 statistics tracking for a safer world.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#stats">Statistics</a></li>
+                        <li><a href="#countries">Countries</a></li>
+                        <li><a href="#charts">Charts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#prevention">Prevention</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="https://www.who.int" target="_blank">WHO</a></li>
+                        <li><a href="https://www.cdc.gov" target="_blank">CDC</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get daily COVID-19 updates in your inbox.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 COVID-19 Tracker. Data sourced from disease.sh API. Built with care.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Country Modal -->
+    <div class="modal" id="countryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <img id="modalFlag" src="" alt="">
+                    <div>
+                        <h2 id="modalCountry">Country</h2>
+                        <span id="modalContinent">Continent</span>
+                    </div>
+                </div>
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-stats">
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Total Cases</span>
+                        <span class="modal-stat-value" id="modalCases">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Deaths</span>
+                        <span class="modal-stat-value" id="modalDeaths">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Recovered</span>
+                        <span class="modal-stat-value" id="modalRecovered">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Active</span>
+                        <span class="modal-stat-value" id="modalActive">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Critical</span>
+                        <span class="modal-stat-value" id="modalCritical">0</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Tests</span>
+                        <span class="modal-stat-value" id="modalTests">0</span>
+                    </div>
+                </div>
+                <div class="modal-chart">
+                    <canvas id="modalChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
